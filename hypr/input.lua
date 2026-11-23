@@ -64,13 +64,22 @@ hl.config({
   },
 })
 
--- HHKB (external USB) already swaps Ctrl/Caps Lock in hardware, so skip the
--- software swap for it. Keep the rest of the global options.
--- Device name from: hyprctl devices -j
-hl.device({
-  name = "topre-corporation-hhkb-professional",
-  kb_options = "shift:both_capslock_cancel",
-})
+-- HHKB (USB or Bluetooth) already swaps Ctrl/Caps Lock in hardware, so skip
+-- the software swap for it. Keep the rest of the global options.
+-- Device names from: hyprctl devices -j
+-- Bluetooth name follows the pairing slot (hhkb-hybrid_1..4).
+for _, hhkb in ipairs({
+  "topre-corporation-hhkb-professional",
+  "hhkb-hybrid_1-keyboard",
+  "hhkb-hybrid_2-keyboard",
+  "hhkb-hybrid_3-keyboard",
+  "hhkb-hybrid_4-keyboard",
+}) do
+  hl.device({
+    name = hhkb,
+    kb_options = "shift:both_capslock_cancel",
+  })
+end
 
 -- 外接鼠标：调低灵敏度。
 -- accel_profile = "flat" 关掉自适应加速，sensitivity 变成统一的速度缩放
