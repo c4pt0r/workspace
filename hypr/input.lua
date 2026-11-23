@@ -7,7 +7,7 @@
 --   input = {
 --     -- Use multiple keyboard layouts and switch between them with Left Alt + Right Alt.
 --     kb_layout = "us,dk,eu",
---     kb_options = "compose:caps,shift:both_capslock_cancel,grp:alts_toggle",
+--     kb_options = "omarchy:shift_caps_compose,grp:alts_toggle",
 --
 --     -- Use a specific keyboard variant if needed (e.g. intl for international keyboards).
 --     kb_variant = "intl",
@@ -45,7 +45,8 @@
 -- })
 
 -- App-specific touchpad scroll speeds.
--- o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
+-- o.window("(Alacritty|kitty)", { scroll_touchpad = 1.5 })
+-- o.window("foot", { scroll_touchpad = 2.0 })
 -- o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })
 
 -- Enable touchpad gestures for changing workspaces.
@@ -56,17 +57,15 @@
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
 
--- Swap Ctrl and Caps Lock.
--- Note: this replaces Omarchy's default "compose:caps" (Caps Lock as Compose key).
+-- Swap Caps Lock and Left Ctrl.
 hl.config({
   input = {
     kb_options = "ctrl:swapcaps,shift:both_capslock_cancel",
   },
 })
 
--- HHKB (USB or Bluetooth) already swaps Ctrl/Caps Lock in hardware, so skip
--- the software swap for it. Keep the rest of the global options.
--- Device names from: hyprctl devices -j
+-- HHKB (USB or Bluetooth) already has Ctrl where Caps Lock is, so skip the
+-- software swap for it. Device names from: hyprctl devices -j
 -- Bluetooth name follows the pairing slot (hhkb-hybrid_1..4).
 for _, hhkb in ipairs({
   "topre-corporation-hhkb-professional",
@@ -81,11 +80,7 @@ for _, hhkb in ipairs({
   })
 end
 
--- 外接鼠标：调低灵敏度。
--- accel_profile = "flat" 关掉自适应加速，sensitivity 变成统一的速度缩放
--- （范围 -1.0 ~ 1.0，0 为原始 1:1，负值更慢）。
--- 两个 USB 接收器都设上，笔记本触摸板和小红点不受影响。
--- 设备名来自：hyprctl devices -j
+-- 外接鼠标：关闭加速并调低灵敏度（触摸板不受影响）。
 for _, mouse in ipairs({
   "telink-wireless-device-mouse",
   "mosart-semi.-2.4g-keyboard-mouse-1",

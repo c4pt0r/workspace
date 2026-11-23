@@ -28,7 +28,5 @@ require("default.hypr.toggles")
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
 
--- DOSBox 窗口浮动 + 固定 4:3 尺寸。
--- 平铺时窗口被摆成半屏竖条 (941x1150), DOS 的 4:3 画面只能缩在中间一小条;
--- 浮动之后才能按 4:3 给足尺寸。1536x1152 是 1920x1200 逻辑屏下放得下的最大 4:3。
+-- DOSBox 窗口浮动 + 固定 4:3 尺寸（1536x1152 适配 1920x1200 逻辑屏）。
 o.window("dosbox.*", { float = true, center = true, size = { 1536, 1152 } })
