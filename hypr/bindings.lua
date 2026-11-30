@@ -37,6 +37,10 @@ o.rebind("SUPER + SHIFT + Q", "Close window", hl.dsp.window.close())
 -- SUPER + P opens the Omarchy menu/launcher, same as SUPER + SPACE. (was: Pseudo window)
 o.rebind("SUPER + P", "Omarchy menu", { menu = "root" })
 
+-- CTRL + P also opens the Omarchy menu/launcher, same as SUPER + P.
+-- Note: this is global, so apps no longer receive CTRL + P.
+o.bind("CTRL + P", "Omarchy menu", { menu = "root" })
+
 -- Pseudo window moves here. (was: Google Photos webapp)
 o.rebind("SUPER + SHIFT + P", "Pseudo window", hl.dsp.window.pseudo())
 
