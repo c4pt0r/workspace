@@ -26,8 +26,8 @@
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
 
--- Ctrl+Space switches input method (replaces the terminal-prefix passthrough).
-o.rebind("CTRL + SPACE", "Switch input language", "omarchy-input-method cycle")
+-- Super(Command)+Space switches input method (replaces the Omarchy menu; SUPER + P still opens it).
+o.rebind("SUPER + SPACE", "Switch input language", "omarchy-input-method cycle")
 
 -- ---- From c4pt0r/workspace ----
 
